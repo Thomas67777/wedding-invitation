@@ -142,15 +142,16 @@ body.locked{overflow:hidden;height:100vh}
 .shot .glowpad{position:absolute;inset:-10%;z-index:0;
   background:radial-gradient(60% 60% at 50% 45%, rgba(201,162,39,.16), rgba(140,26,34,.16) 45%, rgba(0,0,0,0) 72%)}
 .shot img{position:relative;z-index:1;display:block;width:100%;height:auto;
-  -webkit-mask-image:radial-gradient(74% 80% at 50% 46%, #000 46%, rgba(0,0,0,.66) 66%, transparent 86%);
-  mask-image:radial-gradient(74% 80% at 50% 46%, #000 46%, rgba(0,0,0,.66) 66%, transparent 86%);
-  filter:brightness(.62) contrast(1.26) saturate(.80) sepia(.10) hue-rotate(-4deg);
+  -webkit-mask-image:radial-gradient(74% 105% at 50% 66%, #000 62%, rgba(0,0,0,.72) 82%, transparent 99%);
+  mask-image:radial-gradient(74% 105% at 50% 66%, #000 62%, rgba(0,0,0,.72) 82%, transparent 99%);
+  filter:brightness(.70) contrast(1.22) saturate(.82) sepia(.10) hue-rotate(-4deg);
   will-change:transform}
 .shot::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:
-    radial-gradient(58% 46% at 50% 34%, rgba(255,198,112,.13), transparent 62%),
-    radial-gradient(78% 74% at 50% 46%, rgba(7,5,5,0) 30%, rgba(7,5,5,.55) 62%, rgba(7,5,5,.96) 88%),
-    linear-gradient(180deg, rgba(7,5,5,.75) 0%, rgba(7,5,5,0) 18%, rgba(7,5,5,0) 68%, rgba(7,5,5,.95) 100%)}
+    radial-gradient(46% 30% at 50% 12%, rgba(255,206,132,.11), transparent 70%),
+    radial-gradient(58% 46% at 50% 40%, rgba(255,198,112,.13), transparent 62%),
+    radial-gradient(80% 60% at 50% 78%, rgba(7,5,5,0) 30%, rgba(7,5,5,.5) 68%, rgba(7,5,5,.96) 96%),
+    linear-gradient(180deg, rgba(7,5,5,0) 0%, rgba(7,5,5,0) 66%, rgba(7,5,5,.95) 100%)}
 @media(min-width:900px){
   .photo-block{grid-template-columns:1.35fr .85fr;gap:clamp(30px,5vw,80px);max-width:1080px;align-items:center}
   .photo-block.pa .photo-meta{order:-1;align-items:flex-end;text-align:right}
@@ -206,6 +207,9 @@ body.locked{overflow:hidden;height:100vh}
 .map-sec{padding:clamp(40px,8vw,100px) 0}
 .map-card{position:relative;border:1px solid var(--line-2);overflow:hidden;background:#0a0807}
 .map-art{position:relative;aspect-ratio:16/9;min-height:230px}
+.map-empty{display:grid;place-content:center;justify-items:center;gap:14px;aspect-ratio:16/9;min-height:230px;padding:28px;text-align:center;background:#0a0807}
+.map-empty .mv{font-family:var(--ar);font-size:clamp(20px,5vw,30px);line-height:1.5;color:var(--ink)}
+.map-empty small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,233,220,.48);direction:ltr}
 .map-art svg{position:absolute;inset:0;width:100%;height:100%}
 .map-art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 45%, rgba(201,162,39,.14), rgba(0,0,0,0) 70%)}
 .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:2}
@@ -418,26 +422,9 @@ footer .f i{display:block;width:22px;height:1px;background:rgba(201,162,39,.45)}
     </div>
   </div>
   <div class="map-card rv d1">
-    <div class="map-art">
-      <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="800" height="450" fill="#0a0807"/>
-        <path d="M-20 300 C 130 275, 210 335, 340 318 S 560 250, 820 276 L820 450 L-20 450Z" fill="#120d0c" opacity=".9"/>
-        <g stroke="#241a10" stroke-width="10" fill="none"><path d="M0 110 H800"/><path d="M0 230 H800"/><path d="M170 0 V450"/><path d="M520 0 V450"/></g>
-        <g stroke="#5c4325" stroke-width="1.6" fill="none" opacity="1">
-          <path d="M0 55 H800"/><path d="M0 170 H800"/><path d="M0 285 H800"/><path d="M0 360 H800"/>
-          <path d="M85 0 V450"/><path d="M290 0 V450"/><path d="M400 0 V450"/><path d="M640 0 V450"/><path d="M715 0 V450"/>
-        </g>
-        <g stroke="#6b4f2b" stroke-width="1" fill="none" opacity=".8">
-          <path d="M210 130 H265 V195 H210Z"/><path d="M320 60 H450 V125 H320Z"/><path d="M545 120 H690 V185 H545Z"/>
-          <path d="M210 245 H300 V300 H210Z"/><path d="M560 240 H680 V300 H560Z"/>
-        </g>
-        <g fill="#c9a227" opacity=".28"><circle cx="120" cy="380" r="3"/><circle cx="680" cy="400" r="3"/><circle cx="460" cy="70" r="3"/><circle cx="240" cy="45" r="2.5"/></g>
-      </svg>
-      <div class="pin"><span class="pin-label"><span data-edit="venueAr">اسم القاعة</span></span><span class="ring"></span><span class="dot"></span></div>
-    </div>
-    <div class="map-foot">
-      <div class="place"><span data-edit="venueAr">اسم القاعة</span><small dir="ltr" data-edit="venueAddr">Venue address, Cairo</small></div>
-      <a class="btn ghost" id="mapsBtn" href="#" target="_blank" rel="noopener">افتح الخريطة <span class="en">Maps</span></a>
+    <div class="map-empty">
+      <span class="mv" data-edit="venueAr">اسم القاعة</span>
+      <small data-edit="venueAddr">Venue address, Cairo</small>
     </div>
   </div>
 </section>
@@ -506,7 +493,8 @@ const AZAL = {
   const setAll = (k, v) => document.querySelectorAll('[data-edit="'+k+'"]').forEach(el => el.textContent = v);
   setAll('timeAr', AZAL.timeAr); setAll('timeEn', AZAL.timeEn);
   setAll('venueAr', AZAL.venueAr); setAll('venueEn', AZAL.venueEn); setAll('venueAddr', AZAL.venueAddr);
-  document.getElementById('mapsBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(AZAL.mapsQuery);
+  const mapsBtn = document.getElementById('mapsBtn');
+  if (mapsBtn) mapsBtn.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(AZAL.mapsQuery);
   document.getElementById('rsvpBtn').href = 'https://wa.me/' + AZAL.rsvpWhatsapp + '?text=' + encodeURIComponent(AZAL.rsvpMessage);
 
   /* ---- sound ---- */
@@ -655,7 +643,7 @@ const AZAL = {
     setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
   });
   document.getElementById('rsvpBtn').addEventListener('click', ()=>Sound.tick());
-  document.getElementById('mapsBtn').addEventListener('click', ()=>Sound.tick());
+  if (mapsBtn) mapsBtn.addEventListener('click', ()=>Sound.tick());
 
   /* ---- scroll driven hero + parallax ---- */
   if (!STATIC && !reduce) {
